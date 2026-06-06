@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurboX — Car Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cars.css">
+  <style>
+    /* ─── DETAIL PAGE SPECIFIC ─────────────────────────── */
+    .detail-hero {
+      position: relative;
+      height: 80vh;
+      min-height: 560px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .detail-hero-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .detail-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      transition: transform 8s ease;
+    }
+    .detail-hero-img img.loaded { transform: scale(1.04); }
+    .detail-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,6,6,1) 0%, rgba(6,6,6,0.5) 45%, rgba(6,6,6,0.1) 100%);
+    }
+    .detail-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(24px, 7vw, 80px) 60px;
+      width: 100%;
+    }
+    .detail-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .detail-cat-badge {
+      display: inline-block;
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: 1px solid rgba(224,28,28,0.5);
+      color: var(--red);
+      padding: 5px 14px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+
+    /* ─── DETAIL BODY ──────────────────────────────────── */
+    .detail-body {
+      padding: clamp(40px, 6vw, 80px) clamp(24px, 7vw, 80px);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: 40px;
+    }
+    .spec-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .spec-box.reveal { opacity: 1; transform: translateY(0); }
+    .spec-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      text-shadow: 0 0 20px rgba(224,28,28,0.35);
+      margin-bottom: 6px;
+    }
+    .spec-lbl {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .detail-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .detail-tags .tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid rgba(224,28,28,0.25);
+      padding: 5px 12px;
+      font-family: var(--font-display);
+    }
+
+    .detail-desc {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(240,236,228,0.6);
+      margin-bottom: 32px;
+    }
+
+    .detail-features {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      margin-top: 8px;
+    }
+    .detail-features h4 {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feature-list li {
+      font-size: 0.82rem;
+      color: rgba(240,236,228,0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .feature-list li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(224,28,28,0.7);
+    }
+
+    /* ─── PURCHASE PANEL ───────────────────────────────── */
+    .purchase-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+      position: sticky;
+      top: 100px;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.6s 0.3s ease, transform 0.6s 0.3s ease;
+    }
+    .purchase-panel.reveal { opacity: 1; transform: translateX(0); }
+    .panel-num {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .price-block {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      margin-bottom: 28px;
+    }
+    .price-label {
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .price-buy {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .price-rent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-rent-label {
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .price-rent {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: rgba(240,236,228,0.7);
+    }
+    .price-rent span {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 16px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: all 0.25s;
+      box-shadow: 0 0 20px rgba(224,28,28,0.4), 0 0 40px rgba(224,28,28,0.15);
+      animation: pulsGlow 2.5s ease-in-out infinite;
+    }
+    .btn-buy:hover {
+      background: #ff2828;
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(255,40,40,0.65), 0 0 60px rgba(255,40,40,0.25);
+    }
+    .btn-rent {
+      display: block;
+      width: 100%;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 16px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-rent:hover {
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(255,255,255,0.08);
+    }
+
+    .panel-note {
+      margin-top: 20px;
+      font-size: 0.7rem;
+      color: rgba(102,102,102,0.7);
+      letter-spacing: 0.06em;
+      line-height: 1.6;
+      font-family: var(--font-display);
+    }
+    .panel-note span { color: rgba(240,236,228,0.3); }
+
+    /* ─── BACK BUTTON ──────────────────────────────────── */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: clamp(24px, 5vw, 80px) clamp(24px, 7vw, 80px) 0;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: var(--text); }
+    .back-btn::before { content: '←'; font-size: 1rem; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .detail-body {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .purchase-panel {
+        position: static;
+      }
+      .detail-specs-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .detail-specs-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header id="navbar">
+    <a href="index.html" class="logo">TURBO<span>X</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cars.html" class="active">Cars</a>
+      <a href="rent.html">Rent</a>
+      <a href="story.html">Our Story</a>
+      <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- BACK -->
+  <a href="cars.html" class="back-btn">Back to Lineup</a>
+
+  <!-- HERO -->
+  <section class="detail-hero">
+    <div class="detail-hero-img">
+      <img id="detail-img" src="" alt="">
+    </div>
+    <div class="detail-hero-overlay"></div>
+    <div class="detail-hero-content">
+      <p class="detail-eyebrow" id="detail-eyebrow">— TurboX Collection</p>
+      <h1 class="detail-title" id="detail-title">Loading...</h1>
+      <span class="detail-cat-badge" id="detail-cat">Supercar</span>
+    </div>
+  </section>
+
+  <!-- BODY -->
+  <div class="detail-body">
+    <div class="detail-left">
+      <!-- SPECS -->
+      <div class="detail-specs-grid" id="detail-specs"></div>
+      <!-- TAGS -->
+      <div class="detail-tags" id="detail-tags"></div>
+      <!-- DESCRIPTION -->
+      <p class="detail-desc" id="detail-desc"></p>
+      <!-- FEATURES -->
+      <div class="detail-features">
+        <h4>Key Features</h4>
+        <ul class="feature-list" id="detail-features"></ul>
+      </div>
+    </div>
+
+    <!-- PURCHASE PANEL -->
+    <div class="purchase-panel" id="purchase-panel">
+      <p class="panel-num" id="panel-num">— #01</p>
+      <h3 class="panel-title" id="panel-title">Car Name</h3>
+      <div class="price-block">
+        <p class="price-label">Purchase Price</p>
+        <p class="price-buy" id="price-buy">$000,000</p>
+        <div class="price-rent-row">
+          <span class="price-rent-label">Rental / Day</span>
+          <span class="price-rent" id="price-rent">$000 <span>/ day</span></span>
+        </div>
+      </div>
+      <a href="#" id="btn-buy" class="btn-buy">Buy Now</a>
+      <a href="#" id="btn-rent" class="btn-rent">Rent This Car</a>
+      <p class="panel-note"><span>✓</span> Secure transaction &nbsp;·&nbsp; <span>✓</span> Verified listing<br><span>✓</span> Free delivery within 200mi</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">TURBO<span>X</span></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="cars.html">Cars</a>
+        <a href="rent.html">Rent</a>
+        <a href="story.html">Our Story</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 TurboX Cars. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Navbar ────────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.querySelector('nav');
+    hamburger.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // ── Car Data ──────────────────────────────────────────
+    const cars = {
+      '01': {
+        num: '01', cat: 'Supercar',
+        title: 'Ferrari F8 Tributo',
+        img: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1600&auto=format&fit=crop',
+        tags: ['V8 Biturbo', '710 HP', '2.9s', 'Mid-Engine'],
+        desc: 'The most powerful V8 Ferrari ever built. Maranello\'s finest tribute to its own mid-rear-engined sports car legacy. Every millimeter of this machine has been sculpted for one purpose: to make the driver feel utterly alive.',
+        specs: [
+          { val: '710', lbl: 'Horsepower' },
+          { val: '340', lbl: 'km/h Top Speed' },
+          { val: '2.9s', lbl: '0–100 km/h' },
+          { val: '3.9L', lbl: 'Engine' },
+          { val: '770', lbl: 'Nm Torque' },
+          { val: '1330', lbl: 'kg Weight' },
+        ],
+        features: ['Carbon ceramic brakes','Active aerodynamics','Side slip control 6.1','Magnetorheological suspension','Race HMI display','Launch control system'],
+        priceBuy: '$285,000',
+        priceRent: '$1,800',
+      },
+      '02': {
+        num: '02', cat: 'Supercar',
+        title: 'Lamborghini Huracán',
+        img: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop',
+        tags: ['V10 NA', '640 HP', '2.9s', 'AWD'],
+        desc: 'A screaming naturally-aspirated V10. The last of a dying breed — raw, unfiltered, and utterly addictive. The Huracán doesn\'t just go fast; it communicates every vibration, every road texture, every revolution directly to your soul.',
+        specs: [
+          { val: '640', lbl: 'Horsepower' },
+          { val: '325', lbl: 'km/h Top Speed' },
+          { val: '2.9s', lbl: '0–100 km/h' },
+          { val: '5.2L', lbl: 'Engine' },
+          { val: '600', lbl: 'Nm Torque' },
+          { val: '1422', lbl: 'kg Weight' },
+        ],
+        features: ['LDVI Vehicle Dynamics','ALA active aerodynamics','4-wheel steering','Lamborghini Dinamica driving mode','Carbon fibre body panels','Racing exhaust system'],
+        priceBuy: '$262,000',
+        priceRent: '$1,650',
+      },
+      '03': {
+        num: '03', cat: 'Electric',
+        title: 'Tesla Model S Plaid',
+        img: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1600&auto=format&fit=crop',
+        tags: ['Tri Motor', '1020 HP', '1.99s', 'AWD'],
+        desc: 'Silence so loud it\'s deafening. The quickest production car ever made delivers 1,020 horsepower from three electric motors in complete silence — until you pin the accelerator and physics becomes personal.',
+        specs: [
+          { val: '1020', lbl: 'Horsepower' },
+          { val: '322', lbl: 'km/h Top Speed' },
+          { val: '1.99s', lbl: '0–100 km/h' },
+          { val: '100kWh', lbl: 'Battery' },
+          { val: '1420', lbl: 'Nm Torque' },
+          { val: '650', lbl: 'km Range' },
+        ],
+        features: ['Tri-motor AWD','Carbon sleeved rotors','Autopilot included','17" cinematic display','Over-the-air updates','Supercharger network access'],
+        priceBuy: '$135,000',
+        priceRent: '$890',
+      },
+      '04': {
+        num: '04', cat: 'Supercar',
+        title: 'Porsche 911 GT3',
+        img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1600&auto=format&fit=crop',
+        tags: ['Flat-6', '510 HP', '3.4s', 'RWD'],
+        desc: 'The benchmark. The legend. Every version better than the last, every lap faster than your fears. The 911 GT3 is the car engineers build when accountants leave the room — a naturally-aspirated hymn to driving purity.',
+        specs: [
+          { val: '510', lbl: 'Horsepower' },
+          { val: '318', lbl: 'km/h Top Speed' },
+          { val: '3.4s', lbl: '0–100 km/h' },
+          { val: '4.0L', lbl: 'Engine' },
+          { val: '470', lbl: 'Nm Torque' },
+          { val: '1435', lbl: 'kg Weight' },
+        ],
+        features: ['PDK double-clutch or manual','Rear-axle steering','PCCB ceramic brakes','Active suspension management','GT3 aero package','Porsche Track Precision App'],
+        priceBuy: '$213,000',
+        priceRent: '$1,400',
+      },
+      '05': {
+        num: '05', cat: 'Luxury',
+        title: 'BMW M5 Competition',
+        img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1600&auto=format&fit=crop',
+        tags: ['V8 Twin', '617 HP', '3.3s', 'xDrive'],
+        desc: 'The ultimate four-door. Takes the kids to school. Destroys supercars at the track. The M5 Competition is the most brilliantly schizophrenic machine on four wheels — luxury and lethality in perfect tension.',
+        specs: [
+          { val: '617', lbl: 'Horsepower' },
+          { val: '305', lbl: 'km/h Top Speed' },
+          { val: '3.3s', lbl: '0–100 km/h' },
+          { val: '4.4L', lbl: 'Engine' },
+          { val: '750', lbl: 'Nm Torque' },
+          { val: '1925', lbl: 'kg Weight' },
+        ],
+        features: ['M xDrive with 2WD mode','Active M differential','Carbon ceramic brakes opt.','M Carbon bucket seats','Head-Up Display','Adaptive M suspension'],
+        priceBuy: '$145,000',
+        priceRent: '$850',
+      },
+      '06': {
+        num: '06', cat: 'Electric',
+        title: 'Rimac Nevera',
+        img: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1600&auto=format&fit=crop',
+        tags: ['Quad Motor', '1914 HP', '1.85s', 'AWD'],
+        desc: '1,914 horsepower. Electric. Croatian-built. The Rimac Nevera holds the world record for fastest production EV acceleration — a hand-crafted hypercar that proves electricity doesn\'t just match combustion, it annihilates it.',
+        specs: [
+          { val: '1914', lbl: 'Horsepower' },
+          { val: '412', lbl: 'km/h Top Speed' },
+          { val: '1.85s', lbl: '0–100 km/h' },
+          { val: '120kWh', lbl: 'Battery' },
+          { val: '2360', lbl: 'Nm Torque' },
+          { val: '2150', lbl: 'kg Weight' },
+        ],
+        features: ['Quad independent motors','Torque vectoring on each wheel','Active aero system','All-carbon monocoque','World record acceleration','Only 150 units made'],
+        priceBuy: '$2,400,000',
+        priceRent: '$8,500',
+      },
+      '07': {
+        num: '07', cat: 'Classic',
+        title: 'Ferrari 250 GTO',
+        img: 'https://images.unsplash.com/photo-1514867644123-6385d58d3cd4?q=80&w=1600&auto=format&fit=crop',
+        tags: ['V12', '352 HP', 'Iconic', '1962'],
+        desc: 'The most valuable car ever made. A relic of pure motorsport history, worth over $70 million. Only 36 were ever built. The Ferrari 250 GTO isn\'t just a car — it is the single greatest object the automotive world has ever produced.',
+        specs: [
+          { val: '352', lbl: 'Horsepower' },
+          { val: '280', lbl: 'km/h Top Speed' },
+          { val: '6.1s', lbl: '0–100 km/h' },
+          { val: '3.0L', lbl: 'V12 Engine' },
+          { val: '36', lbl: 'Units Built' },
+          { val: '$70M+', lbl: 'Estimated Value' },
+        ],
+        features: ['Hand-built Colombo V12','Tubular steel chassis','5-speed gearbox','Le Mans race-winner','Factory steel bodywork','Scaglietti coachbuilding'],
+        priceBuy: 'P.O.A.',
+        priceRent: 'P.O.A.',
+      },
+      '08': {
+        num: '08', cat: 'Supercar',
+        title: 'McLaren 720S',
+        img: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=1600&auto=format&fit=crop',
+        tags: ['V8 TT', '720 HP', '2.9s', 'RWD'],
+        desc: 'Carbon fibre everything. Invisible aerodynamics. Absolutely no drama — until you want it. The McLaren 720S is a masterclass in technical purity; a car that can be docile in traffic and absolutely terrifying on a circuit.',
+        specs: [
+          { val: '720', lbl: 'Horsepower' },
+          { val: '341', lbl: 'km/h Top Speed' },
+          { val: '2.9s', lbl: '0–100 km/h' },
+          { val: '4.0L', lbl: 'Engine' },
+          { val: '770', lbl: 'Nm Torque' },
+          { val: '1283', lbl: 'kg Weight' },
+        ],
+        features: ['MonoCage II carbon chassis','Proactive Chassis Control II','Folding driver display','Active longtail aero','Electrochromic roof','Track telemetry system'],
+        priceBuy: '$315,000',
+        priceRent: '$2,100',
+      },
+      '09': {
+        num: '09', cat: 'Luxury',
+        title: 'Bentley Continental GT',
+        img: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1600&auto=format&fit=crop',
+        tags: ['W12', '650 HP', '3.7s', 'AWD'],
+        desc: 'Hand-stitched hides. A W12 thundering beneath the hood. Grand touring at its absolute pinnacle. The Continental GT wraps you in the finest materials on Earth and then effortlessly rockets to 333km/h.',
+        specs: [
+          { val: '650', lbl: 'Horsepower' },
+          { val: '333', lbl: 'km/h Top Speed' },
+          { val: '3.7s', lbl: '0–100 km/h' },
+          { val: '6.0L', lbl: 'W12 Engine' },
+          { val: '900', lbl: 'Nm Torque' },
+          { val: '2244', lbl: 'kg Weight' },
+        ],
+        features: ['Hand-crafted W12 engine','Diamond-quilted leather','Rotating dashboard display','Bentley Dynamic Ride','All-wheel steering','Naim for Bentley audio'],
+        priceBuy: '$245,000',
+        priceRent: '$1,500',
+      },
+    };
+
+    // ── Load Car Data ──────────────────────────────────────
+    function loadCar() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || '01';
+      const car = cars[id];
+      if (!car) { window.location.href = 'cars.html'; return; }
+
+      document.title = `TurboX — ${car.title}`;
+
+      // Hero
+      const img = document.getElementById('detail-img');
+      img.src = car.img;
+      img.alt = car.title;
+      img.addEventListener('load', () => img.classList.add('loaded'));
+
+      document.getElementById('detail-eyebrow').textContent = `— #${car.num} · ${car.cat}`;
+      document.getElementById('detail-title').textContent = car.title;
+      const catBadge = document.getElementById('detail-cat');
+      catBadge.textContent = car.cat;
+      catBadge.className = `detail-cat-badge ${car.cat.toLowerCase()}`;
+
+      // Specs
+      const specsEl = document.getElementById('detail-specs');
+      car.specs.forEach(s => {
+        specsEl.innerHTML += `<div class="spec-box"><span class="spec-val">${s.val}</span><span class="spec-lbl">${s.lbl}</span></div>`;
+      });
+
+      // Tags
+      const tagsEl = document.getElementById('detail-tags');
+      car.tags.forEach(t => {
+        tagsEl.innerHTML += `<span class="tag">${t}</span>`;
+      });
+
+      // Desc
+      document.getElementById('detail-desc').textContent = car.desc;
+
+      // Features
+      const featEl = document.getElementById('detail-features');
+      car.features.forEach(f => {
+        featEl.innerHTML += `<li>${f}</li>`;
+      });
+
+      // Panel
+      document.getElementById('panel-num').textContent = `— #${car.num}`;
+      document.getElementById('panel-title').textContent = car.title;
+      document.getElementById('price-buy').textContent = car.priceBuy;
+      document.getElementById('price-rent').innerHTML = `${car.priceRent} <span>/ day</span>`;
+
+      // Buttons → checkout
+      document.getElementById('btn-buy').href = `checkout.html?id=${id}&type=buy`;
+      document.getElementById('btn-rent').href = `checkout.html?id=${id}&type=rent`;
+    }
+
+    loadCar();
+
+    // ── Reveal animations ──────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('reveal'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.spec-box').forEach(el => observer.observe(el));
+
+    const panelObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal');
+          panelObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    panelObserver.observe(document.getElementById('purchase-panel'));
+  </script>
+</body>
+</html>

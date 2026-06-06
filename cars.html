@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurboX — Full Lineup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cars.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header id="navbar">
+    <a href="index.html" class="logo">TURBO<span>X</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cars.html" class="active">Cars</a>
+      <a href="story.html">Our Story</a>
+      <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- VIDEO HERO -->
+  <section class="page-hero">
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1600&auto=format&fit=crop">
+        <source src="https://cdn.coverr.co/videos/coverr-red-sports-car-driving-fast-1565/1080p.mp4" type="video/mp4">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      </video>
+      <div class="video-overlay"></div>
+    </div>
+    <div class="page-hero-content">
+      <p class="eyebrow">— Full Collection</p>
+      <h1 class="page-title">THE<br><span class="outline">LINEUP</span></h1>
+      <p class="page-sub">120 machines. Zero compromises.</p>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="supercar">Supercar</button>
+    <button class="filter-btn" data-filter="electric">Electric</button>
+    <button class="filter-btn" data-filter="luxury">Luxury</button>
+    <button class="filter-btn" data-filter="classic">Classic</button>
+  </div>
+
+  <!-- CARS GRID -->
+  <section class="cars-section">
+    <div class="car-grid">
+
+      <div class="card" data-cat="supercar">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=900&auto=format&fit=crop" alt="Ferrari F8">
+          <div class="card-overlay"></div>
+          <span class="card-num">01</span>
+          <div class="card-cat">Supercar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">V8 Biturbo</span><span class="tag">710 HP</span><span class="tag">2.9s</span></div>
+          <h3>Ferrari F8 Tributo</h3>
+          <p>The most powerful V8 Ferrari ever built. Maranello's finest tribute to its own legacy.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">710</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">340</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">2.9s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-wide" data-cat="supercar">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Lamborghini Huracán">
+          <div class="card-overlay"></div>
+          <span class="card-num">02</span>
+          <div class="card-cat hot">HOT 🔥</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">V10 NA</span><span class="tag">640 HP</span><span class="tag">2.9s</span></div>
+          <h3>Lamborghini Huracán</h3>
+          <p>A screaming naturally-aspirated V10. The last of a dying breed, and the loudest thing on any road.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">640</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">325</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">2.9s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="electric">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=900&auto=format&fit=crop" alt="Tesla Plaid">
+          <div class="card-overlay"></div>
+          <span class="card-num">03</span>
+          <div class="card-cat electric">Electric</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">Tri Motor</span><span class="tag">1020 HP</span><span class="tag">1.99s</span></div>
+          <h3>Tesla Model S Plaid</h3>
+          <p>Silence so loud it's deafening. The quickest production car ever made.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">1020</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">322</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">1.99s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="supercar">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=900&auto=format&fit=crop" alt="Porsche 911">
+          <div class="card-overlay"></div>
+          <span class="card-num">04</span>
+          <div class="card-cat">Supercar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">Flat-6</span><span class="tag">510 HP</span><span class="tag">3.4s</span></div>
+          <h3>Porsche 911 GT3</h3>
+          <p>The benchmark. The legend. Every version better than the last, every lap faster than your fears.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">510</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">318</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">3.4s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="luxury">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=900&auto=format&fit=crop" alt="BMW M5">
+          <div class="card-overlay"></div>
+          <span class="card-num">05</span>
+          <div class="card-cat luxury">Luxury</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">V8 Twin</span><span class="tag">617 HP</span><span class="tag">3.3s</span></div>
+          <h3>BMW M5 Competition</h3>
+          <p>The ultimate four-door. Takes the kids to school. Destroys supercars at the track.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">617</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">305</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">3.3s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-wide" data-cat="electric">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1200&auto=format&fit=crop" alt="Rimac Nevera">
+          <div class="card-overlay"></div>
+          <span class="card-num">06</span>
+          <div class="card-cat electric hot">🏆 Record</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">Quad Motor</span><span class="tag">1914 HP</span><span class="tag">1.85s</span></div>
+          <h3>Rimac Nevera</h3>
+          <p>1914 horsepower. Electric. Croatian-built. It holds the world record for fastest production EV acceleration.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">1914</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">412</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">1.85s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="classic">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1514867644123-6385d58d3cd4?q=80&w=900&auto=format&fit=crop" alt="Classic Car">
+          <div class="card-overlay"></div>
+          <span class="card-num">07</span>
+          <div class="card-cat classic">Classic</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">V12</span><span class="tag">352 HP</span><span class="tag">Iconic</span></div>
+          <h3>Ferrari 250 GTO</h3>
+          <p>The most valuable car ever made. A relic of pure motorsport history worth over $70 million.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">352</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">280</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">6.1s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="supercar">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=900&auto=format&fit=crop" alt="McLaren 720S">
+          <div class="card-overlay"></div>
+          <span class="card-num">08</span>
+          <div class="card-cat">Supercar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">V8 TT</span><span class="tag">720 HP</span><span class="tag">2.9s</span></div>
+          <h3>McLaren 720S</h3>
+          <p>Carbon fibre everything. Invisible aerodynamics. Absolutely no drama — until you want it.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">720</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">341</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">2.9s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="luxury">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=900&auto=format&fit=crop" alt="Bentley Continental">
+          <div class="card-overlay"></div>
+          <span class="card-num">09</span>
+          <div class="card-cat luxury">Luxury</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="tag">W12</span><span class="tag">650 HP</span><span class="tag">3.7s</span></div>
+          <h3>Bentley Continental GT</h3>
+          <p>Hand-stitched hides. A W12 thundering beneath the hood. Grand touring at its absolute pinnacle.</p>
+          <div class="card-stats">
+            <div class="cstat"><span class="cstat-val">650</span><span class="cstat-lbl">HP</span></div>
+            <div class="cstat"><span class="cstat-val">333</span><span class="cstat-lbl">km/h</span></div>
+            <div class="cstat"><span class="cstat-val">3.7s</span><span class="cstat-lbl">0–100</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">TURBO<span>X</span></a>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="cars.html">Cars</a>
+        <a href="story.html">Our Story</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2026 TurboX Cars. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="cars.js"></script>
+</body>
+</html>
